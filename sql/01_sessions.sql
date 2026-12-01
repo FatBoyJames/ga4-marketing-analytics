@@ -29,7 +29,7 @@ SELECT
   MAX(IF(event_name = 'add_to_cart', 1, 0)) AS add_to_cart,
   MAX(IF(event_name = 'begin_checkout', 1, 0)) AS begin_checkout,
   MAX(IF(event_name = 'purchase', 1, 0)) AS purchase,
-  COUNT(DISTINCT transaction_id) AS orders,
+  COUNT(DISTINCT IF(event_name = 'purchase', transaction_id, NULL)) AS orders,
   IFNULL(SUM(IF(event_name = 'purchase', revenue, 0)), 0) AS revenue
 FROM events
 WHERE ga_session_id IS NOT NULL
